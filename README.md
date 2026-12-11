@@ -66,5 +66,25 @@ VAULT_DIR="/path/to/your/vault"
 
 ## Installing via BRAT
 
-1. Create a GitHub release whose tag equals the version in `manifest.json` (e.g. `0.1.0`, no `v` prefix) and attach `main.js`, `manifest.json` and `styles.css`.
+1. Publish a release (see below).
 2. In Obsidian, install the BRAT plugin and use "Add beta plugin" with this repository's URL.
+
+## Releasing
+
+Pushing a tag triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds the plugin and publishes a GitHub Release with `main.js`, `manifest.json` and `styles.css` attached. The tag must equal the `version` in `manifest.json` exactly (no `v` prefix); the workflow fails otherwise.
+
+First release (version is already `0.1.0`):
+
+```bash
+git tag 0.1.0
+git push origin 0.1.0
+```
+
+Later releases (`.npmrc` makes npm create bare tags without `v`; the `version` script syncs `manifest.json` and `versions.json`):
+
+```bash
+npm version patch   # or minor / major
+git push --follow-tags
+```
+
+BRAT then picks up the new release on desktop and mobile.
