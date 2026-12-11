@@ -1,0 +1,10 @@
+{
+	"id": "bibliotek-db",
+	"name": "Bibliotek-DB",
+	"version": "0.1.0",
+	"minAppVersion": "1.4.0",
+	"description": "Search and sync books from your Bibliotek-DB library into Obsidian.",
+	"author": "Felix Lindgren",
+	"authorUrl": "https://github.com/felix-lindgren",
+	"isDesktopOnly": false
+}
